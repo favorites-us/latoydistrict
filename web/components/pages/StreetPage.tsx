@@ -1,3 +1,4 @@
+import HousePromo from "@/components/HousePromo";
 import { Header, Footer } from '@/components/SiteChrome';
 import JsonLd from '@/components/JsonLd';
 import StreetLinks from '@/components/StreetLinks';
@@ -19,6 +20,7 @@ export default function StreetPage({ block, locale }: { block: Block; locale: Lo
     <JsonLd data={breadcrumbJsonLd(locale, `/street/${block}`, street)} />
     <nav className="breadcrumb"><a href={localePath(locale, '/')}>{t(locale, 'breadcrumb_home')}</a> / {street}</nav>
     <h1>{formatText(locale, 'street_title', { street })}</h1><p>{intro} {range}</p><p>{categories}</p><p>{t(locale, 'registration_caveat')}</p>
+    <HousePromo locale={locale} placement="street" />
     <nav className="navigation-links"><a href={`${localePath(locale, '/')}?street=${block}#directory`}>{t(locale, 'street_map')}</a><a href={localePath(locale, '/stores')}>{t(locale, 'all_businesses')}</a><a href={localePath(locale, '/guide/visiting')}>{t(locale, 'guide_visiting_title')}</a></nav>
     <BusinessRows items={items} locale={locale} full />
     {origin && <section><h2>{formatText(locale, 'parking_near_street', { street })}</h2><p>{formatText(locale, 'parking_origin', { address: origin.address.line1 })}</p><NearestParking lat={origin.address.lat} lng={origin.address.lng} locale={locale} /></section>}

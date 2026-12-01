@@ -1,3 +1,4 @@
+import HousePromo from "@/components/HousePromo";
 import StreetLinks from "@/components/StreetLinks";
 import Link from "next/link";
 import StoreCard from "@/components/StoreCard";
@@ -21,6 +22,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
         <p className="hero-description">{formatText(locale, "home_lede", { count: stores.filter(s => s.status !== "closed").length })}</p>
       </div>
     </section>
+    <div className="container"><HousePromo locale={locale} placement="home" /></div>
     {featured.length > 0 && <section className="featured-section container"><div className="section-intro"><h2>{es ? "Destacados con fotos" : "Featured with photos"}</h2><p>{es ? "Explore fotos publicadas de los proveedores." : "Explore suppliers with published photos."}</p></div><div className="featured-carousel">{featured.map((store, index) => <StoreCard key={store.slug} store={store} locale={locale} featured priority={index === 0} />)}</div></section>}
     <p className="container home-guide-link"><Link href={p("/guide/wholesale-toys-los-angeles")}>{t(locale, "guide_toys_title")} <span aria-hidden="true">→</span></Link></p>
     <section id="directory" className="directory-section"><div className="container"><DirectoryBrowser stores={stores} locale={locale} /></div></section>

@@ -1,3 +1,4 @@
+import HousePromo from "@/components/HousePromo";
 import { nearestStores } from "@/lib/directory-navigation";
 import Link from "next/link";
 import CategoryVisual from "@/components/CategoryVisual";
@@ -283,6 +284,8 @@ export default function StorePage({ store, locale }: { store: Store; locale: Loc
                   <Link href={localePath(locale, "/guide/visiting")}>{t(locale, "parking_guide_link")} →</Link>
                 </p>
               </section>
+
+              <HousePromo locale={locale} placement="store" />
 
               <aside className="claim-banner">
                 <h2 className="card-heading">{t(locale, "claim_banner_title")}</h2>
