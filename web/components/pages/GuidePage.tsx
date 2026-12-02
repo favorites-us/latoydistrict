@@ -1,4 +1,3 @@
-import HousePromo from "@/components/HousePromo";
 import Link from "next/link";
 import DistrictVisual from "@/components/DistrictVisual";
 import JsonLd from "@/components/JsonLd";
@@ -49,7 +48,6 @@ export default function GuidePage({
                 <summary><h3>{item.q}</h3></summary><p>{item.a}</p>
               </details>)}
             </section> : null}
-            <HousePromo locale={locale} placement="guide" />
             {path !== "/guide/wholesale-toys-los-angeles" ? <p className="guide-next"><Link href={localePath(locale, "/guide/wholesale-toys-los-angeles")}>{t(locale, "guide_toys_title")}</Link></p> : null}
             {!guide.worksheet ? <p className="guide-next"><Link href={localePath(locale, "/guide/buying-checklist")}>{t(locale, "worksheet_link")}</Link></p> : null}
           </div>

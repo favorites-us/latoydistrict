@@ -1,4 +1,4 @@
-type BuyerEvent = "house_promo_click" | "shortlist_add" | "shortlist_remove" | "compare_open" | "visit_print" | "quote_copy" | "directory_filter" | "photo_removal_submit" | "store_view" | "store_contact_click" | "lead_submit" | "store_inquiry";
+type BuyerEvent = "shortlist_add" | "shortlist_remove" | "compare_open" | "visit_print" | "quote_copy" | "directory_filter" | "photo_removal_submit" | "store_view" | "store_contact_click" | "lead_submit" | "store_inquiry";
 
 // Buffer early events in the same queue consumed by gtag. Never include free
 // text, names, email addresses, phone numbers or quote contents in this queue.

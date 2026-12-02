@@ -1,4 +1,3 @@
-import HousePromo from "@/components/HousePromo";
 import { Header, Footer } from '@/components/SiteChrome';
 import JsonLd from '@/components/JsonLd';
 import StreetLinks from '@/components/StreetLinks';
@@ -16,7 +15,6 @@ export default function BusinessIndexPage({ locale }: { locale: Locale }) {
     <JsonLd data={breadcrumbJsonLd(locale, '/stores', t(locale, 'all_businesses'))} />
     <nav className="breadcrumb"><a href={localePath(locale, '/')}>{t(locale, 'breadcrumb_home')}</a> / {t(locale, 'all_businesses')}</nav>
     <h1>{t(locale, 'index_title')}</h1><p>{formatText(locale, 'index_intro', { count: activeStores(stores).length })} {t(locale, 'registration_caveat')}</p>
-    <HousePromo locale={locale} placement="index" />
     <section><h2>{t(locale, 'browse_streets')}</h2><StreetLinks locale={locale} /></section>
     <nav className="letter-links" aria-label={t(locale, 'jump_letters')}>{groups.map(([letter]) => <a key={letter} href={`#letter-${letter}`}>{letter}</a>)}</nav>
     {groups.map(([letter, items]) => <section key={letter} id={`letter-${letter}`}><h2>{letter}</h2><BusinessRows items={items} locale={locale} /></section>)}
